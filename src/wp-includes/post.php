@@ -3567,7 +3567,8 @@ function wp_count_attachments( $mime_type = '' ) {
  * Gets default post mime types.
  *
  * @since 2.9.0
- * @since 5.3.0 Added the 'Documents', 'Spreadsheets', and 'Archives' mime type groups.
+ * @since 5.3.0    Added the 'Documents', 'Spreadsheets', and 'Archives' mime type groups.
+ * @since n.e.x.t. Added dashicon strings for each mime type.
  *
  * @return array List of post mime types.
  */
@@ -3581,6 +3582,7 @@ function get_post_mime_types() {
 				'Image <span class="count">(%s)</span>',
 				'Images <span class="count">(%s)</span>'
 			),
+			'format-image',
 		),
 		'audio'       => array(
 			_x( 'Audio', 'file type group' ),
@@ -3590,6 +3592,7 @@ function get_post_mime_types() {
 				'Audio <span class="count">(%s)</span>',
 				'Audio <span class="count">(%s)</span>'
 			),
+			'format-audio',
 		),
 		'video'       => array(
 			_x( 'Video', 'file type group' ),
@@ -3599,6 +3602,7 @@ function get_post_mime_types() {
 				'Video <span class="count">(%s)</span>',
 				'Video <span class="count">(%s)</span>'
 			),
+			'format-video',
 		),
 		'document'    => array(
 			__( 'Documents' ),
@@ -3608,6 +3612,7 @@ function get_post_mime_types() {
 				'Document <span class="count">(%s)</span>',
 				'Documents <span class="count">(%s)</span>'
 			),
+			'media-document',
 		),
 		'spreadsheet' => array(
 			__( 'Spreadsheets' ),
@@ -3617,6 +3622,7 @@ function get_post_mime_types() {
 				'Spreadsheet <span class="count">(%s)</span>',
 				'Spreadsheets <span class="count">(%s)</span>'
 			),
+			'media-spreadsheet',
 		),
 		'archive'     => array(
 			_x( 'Archives', 'file type group' ),
@@ -3626,6 +3632,7 @@ function get_post_mime_types() {
 				'Archive <span class="count">(%s)</span>',
 				'Archives <span class="count">(%s)</span>'
 			),
+			'archive',
 		),
 	);
 
