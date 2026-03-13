@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - trunk
+      - 'build/restore-deleted-files-preserving-history'
       - '3.[7-9]'
       - '[4-9].[0-9]'
     tags:
