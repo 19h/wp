@@ -164,7 +164,18 @@
         'import' => 'static'
       )
     ),
-    'version' => 'bbfb33aeb1585bfa3e58'
+    'version' => 'ad3659b71ceef8bf4b61'
+  ),
+  'connectors/index.min.js' => array(
+    'dependencies' => array(
+      'react-jsx-runtime',
+      'wp-components',
+      'wp-data',
+      'wp-element',
+      'wp-i18n',
+      'wp-private-apis'
+    ),
+    'version' => '00a04c7280e7ad762a10'
   ),
   'core-abilities/index.min.js' => array(
     'dependencies' => array(
