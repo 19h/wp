@@ -26,10 +26,9 @@
 		"lock": false,
 		"reusable": false,
 		"renaming": false,
-		"visibility": false,
+		"blockVisibility": false,
 		"interactivity": {
 			"clientNavigation": true
-		},
-		"customCSS": false
+		}
 	}
 }

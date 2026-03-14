@@ -57,7 +57,7 @@
 			}
 		},
 		"shadow": true,
-		"visibility": false,
+		"blockVisibility": false,
 		"lock": false
 	},
 	"selectors": {
