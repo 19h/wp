@@ -298,7 +298,7 @@
     'dependencies' => array(
       
     ),
-    'version' => 'd1059441df775d567043'
+    'version' => 'a742676bcc8809271cc6'
   ),
   'workflow/index.min.js' => array(
     'dependencies' => array(
