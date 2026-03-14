@@ -164,7 +164,7 @@
         'import' => 'static'
       )
     ),
-    'version' => '408485ad06e3adf4f05e'
+    'version' => 'bbfb33aeb1585bfa3e58'
   ),
   'core-abilities/index.min.js' => array(
     'dependencies' => array(
@@ -308,6 +308,6 @@
         'import' => 'static'
       )
     ),
-    'version' => '6ab9dec7ead243d308cf'
+    'version' => '5596cbe5b7f3c466082f'
   )
 );
