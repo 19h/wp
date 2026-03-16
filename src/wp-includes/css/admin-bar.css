@@ -698,12 +698,14 @@ html:lang(he-il) .rtl #wpadminbar * {
  * Command Palette
  */
 #wpadminbar #wp-admin-bar-command-palette .ab-icon {
-	display: none; /* Icon displayed only on mobile */
+	margin: 0;
 }
 
 #wpadminbar #wp-admin-bar-command-palette .ab-icon:before {
 	content: "\f179";
 	content: "\f179" / '';
+	top: 2px;
+	left: -2px;
 }
 
 #wpadminbar #wp-admin-bar-command-palette kbd {
@@ -886,7 +888,8 @@ html:lang(he-il) .rtl #wpadminbar * {
 	#wpadminbar #wp-admin-bar-site-editor > .ab-item,
 	#wpadminbar #wp-admin-bar-customize > .ab-item,
 	#wpadminbar #wp-admin-bar-edit > .ab-item,
-	#wpadminbar #wp-admin-bar-my-account > .ab-item {
+	#wpadminbar #wp-admin-bar-my-account > .ab-item,
+	#wpadminbar #wp-admin-bar-command-palette > .ab-item {
 		text-indent: 100%;
 		white-space: nowrap;
 		overflow: hidden;
@@ -918,6 +921,10 @@ html:lang(he-il) .rtl #wpadminbar * {
 		text-align: center;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+	}
+
+	#wpadminbar #wp-admin-bar-command-palette .ab-icon:before {
+		left: 0;
 	}
 
 	#wpadminbar #wp-admin-bar-appearance {

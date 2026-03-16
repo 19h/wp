@@ -935,9 +935,9 @@ function wp_admin_bar_edit_menu( $wp_admin_bar ) {
 }
 
 /**
- * Adds the command palette trigger button.
+ * Adds a link to open the command palette.
  *
- * Displays a button in the admin bar that shows the keyboard shortcut
+ * Displays a link in the admin bar that shows the keyboard shortcut
  * for opening the command palette.
  *
  * @since 7.0.0
@@ -959,12 +959,14 @@ function wp_admin_bar_command_palette_menu( WP_Admin_Bar $wp_admin_bar ): void {
 		/* translators: Hidden accessibility text. */
 		__( 'Open command palette' ),
 	);
+
 	$wp_admin_bar->add_node(
 		array(
-			'id'    => 'command-palette',
-			'title' => $title,
-			'href'  => '#',
-			'meta'  => array(
+			'parent' => 'top-secondary',
+			'id'     => 'command-palette',
+			'title'  => $title,
+			'href'   => '#',
+			'meta'   => array(
 				'class'   => 'hide-if-no-js',
 				'onclick' => 'wp.data.dispatch( "core/commands" ).open(); return false;',
 			),
