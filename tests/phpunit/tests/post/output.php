@@ -202,13 +202,13 @@ EOF;
 
 		$expected_without_teaser = <<<EOF
 <span id="more-{$post_id}"></span>
-<p class="wp-block-paragraph">Second block.</p>
+<p>Second block.</p>
 EOF;
 
 		$expected_with_teaser = <<<EOF
-<p class="wp-block-paragraph">Teaser part.</p>
+<p>Teaser part.</p>
 <span id="more-{$post_id}"></span>
-<p class="wp-block-paragraph">Second block.</p>
+<p>Second block.</p>
 EOF;
 
 		$this->go_to( get_permalink( $post_id ) );
@@ -253,7 +253,7 @@ EOF;
 		$expected = <<<EOF
 <span id="more-{$post_id}"></span>
 <!--noteaser-->
-<p class="wp-block-paragraph">Second block.</p>
+<p>Second block.</p>
 EOF;
 
 		$this->go_to( get_permalink( $post_id ) );

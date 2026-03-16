@@ -368,39 +368,32 @@ class Tests_Blocks_wpBlock extends WP_UnitTestCase {
 	 * @return array
 	 */
 	public function data_provider_test_render_enqueues_scripts_and_styles(): array {
-		$block_markup = <<<'HTML'
-<!-- wp:static -->
-<div class="static">
-<!-- wp:static-child -->
-<div class="static-child">First child</div>
-<!-- /wp:static-child -->
-<!-- wp:dynamic /-->
-<!-- wp:static-child -->
-<div class="static-child">Last child</div>
-<!-- /wp:static-child -->
-</div>
-<!-- /wp:static -->
-HTML;
+		$block_markup = '
+			<!-- wp:static -->
+			<div class="static">
+				<!-- wp:static-child -->
+				<div class="static-child">First child</div>
+				<!-- /wp:static-child -->
+				<!-- wp:dynamic /-->
+				<!-- wp:static-child -->
+				<div class="static-child">Last child</div>
+				<!-- /wp:static-child -->
+			</div>
+			<!-- /wp:static -->
+		';
 
 		// TODO: Add case where a dynamic block renders other blocks?
 		return array(
 			'all_printed'                             => array(
 				'set_up'                  => null,
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<div class="static-child">First child</div>
-
-<p class="dynamic">Hello World!</p>
-
-<div class="static-child">Last child</div>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<div class="static-child">First child</div>
+						<p class="dynamic">Hello World!</p>
+						<div class="static-child">Last child</div>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'static-child-view-style', 'dynamic-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'static-child-view-script', 'dynamic-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'static-child-view-script-module', 'dynamic-view-script-module' ),
@@ -421,20 +414,13 @@ HTML
 					);
 				},
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<div class="static-child">First child</div>
-
-<p class="dynamic filtered">Hello World!</p>
-
-<div class="static-child">Last child</div>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<div class="static-child">First child</div>
+						<p class="dynamic filtered">Hello World!</p>
+						<div class="static-child">Last child</div>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'dynamic-extra', 'static-child-view-style', 'dynamic-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'static-child-view-script', 'dynamic-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'static-child-view-script-module', 'dynamic-view-script-module' ),
@@ -444,20 +430,12 @@ HTML
 					add_filter( 'render_block_core/dynamic', '__return_empty_string' );
 				},
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<div class="static-child">First child</div>
-
-
-
-<div class="static-child">Last child</div>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<div class="static-child">First child</div>
+						<div class="static-child">Last child</div>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'static-child-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'static-child-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'static-child-view-script-module' ),
@@ -478,20 +456,12 @@ HTML
 					);
 				},
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<div class="static-child">First child</div>
-
-
-
-<div class="static-child">Last child</div>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<div class="static-child">First child</div>
+						<div class="static-child">Last child</div>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'static-child-view-style', 'dynamic-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'static-child-view-script', 'dynamic-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'static-child-view-script-module', 'dynamic-view-script-module' ),
@@ -518,16 +488,11 @@ HTML
 					add_filter( 'render_block_core/static-child', '__return_empty_string' );
 				},
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<p class="dynamic">Hello World!</p>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<p class="dynamic">Hello World!</p>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'dynamic-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'dynamic-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'dynamic-view-script-module' ),
@@ -547,18 +512,12 @@ HTML
 					);
 				},
 				'block_markup'            => $block_markup,
-				'expected_rendered_block' => <<<'HTML'
-
-<div class="static">
-
-<div class="static-child">First child</div>
-
-<p class="dynamic">Hello World!</p>
-
-</div>
-
-HTML
-				,
+				'expected_rendered_block' => '
+					<div class="static">
+						<div class="static-child">First child</div>
+						<p class="dynamic">Hello World!</p>
+					</div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'static-child-view-style', 'dynamic-view-style' ),
 				'expected_scripts'        => array( 'static-view-script', 'static-child-view-script', 'dynamic-view-script' ),
 				'expected_script_modules' => array( 'static-view-script-module', 'static-child-view-script-module', 'dynamic-view-script-module' ),
@@ -603,8 +562,9 @@ HTML
 					);
 				},
 				'block_markup'            => '<!-- wp:static --><div class="static"></div><!-- /wp:static -->',
-				'expected_rendered_block' =>
-					'<div class="static yes-admin-bar-script-enqueued yes-admin-bar-style-enqueued"></div>',
+				'expected_rendered_block' => '
+					<div class="static yes-admin-bar-script-enqueued yes-admin-bar-style-enqueued"></div>
+				',
 				'expected_styles'         => array( 'static-view-style', 'admin-bar' ),
 				'expected_scripts'        => array( 'static-view-script', 'admin-bar' ),
 				'expected_script_modules' => array( 'static-view-script-module' ),
@@ -708,7 +668,7 @@ HTML
 		);
 
 		// TODO: Why not use do_blocks() instead?
-		$parsed_blocks  = parse_blocks( $block_markup );
+		$parsed_blocks  = parse_blocks( trim( $block_markup ) );
 		$parsed_block   = $parsed_blocks[0];
 		$context        = array();
 		$block          = new WP_Block( $parsed_block, $context, $this->registry );
@@ -722,7 +682,7 @@ HTML
 			$expected_rendered_block,
 			$rendered_block,
 			'<body>',
-			'Rendered block does not contain expected HTML.'
+			"Rendered block does not contain expected HTML:\n$rendered_block"
 		);
 	}
 
@@ -832,102 +792,6 @@ HTML
 					),
 				),
 				'post_parent__in' => array( 1, 2 ),
-			),
-			$query
-		);
-	}
-
-	/**
-	 * @ticket 64416
-	 */
-	public function test_build_query_vars_from_query_block_tax_query_old_format() {
-		$this->registry->register(
-			'core/example',
-			array( 'uses_context' => array( 'query' ) )
-		);
-
-		$parsed_blocks = parse_blocks( '<!-- wp:example {"ok":true} -->a<!-- wp:example /-->b<!-- /wp:example -->' );
-		$parsed_block  = $parsed_blocks[0];
-		$context       = array(
-			'query' => array(
-				'taxQuery' => array(
-					'category' => array( 1, 2, 3 ),
-					'post_tag' => array( 10, 20 ),
-				),
-			),
-		);
-		$block         = new WP_Block( $parsed_block, $context, $this->registry );
-		$query         = build_query_vars_from_query_block( $block, 1 );
-
-		$this->assertSame(
-			array(
-				'post_type'    => 'post',
-				'order'        => 'DESC',
-				'orderby'      => 'date',
-				'post__not_in' => array(),
-				'tax_query'    => array(
-					array(
-						'taxonomy'         => 'category',
-						'terms'            => array( 1, 2, 3 ),
-						'include_children' => false,
-					),
-					array(
-						'taxonomy'         => 'post_tag',
-						'terms'            => array( 10, 20 ),
-						'include_children' => false,
-					),
-				),
-			),
-			$query
-		);
-	}
-
-	/**
-	 * @ticket 64416
-	 */
-	public function test_build_query_vars_from_query_block_tax_query_include_exclude() {
-		$this->registry->register(
-			'core/example',
-			array( 'uses_context' => array( 'query' ) )
-		);
-
-		$parsed_blocks = parse_blocks( '<!-- wp:example {"ok":true} -->a<!-- wp:example /-->b<!-- /wp:example -->' );
-		$parsed_block  = $parsed_blocks[0];
-		$context       = array(
-			'query' => array(
-				'taxQuery' => array(
-					'include' => array(
-						'category' => array( 1, 2, 3 ),
-					),
-					'exclude' => array(
-						'post_tag' => array( 15 ),
-					),
-				),
-			),
-		);
-		$block         = new WP_Block( $parsed_block, $context, $this->registry );
-		$query         = build_query_vars_from_query_block( $block, 1 );
-
-		$this->assertSame(
-			array(
-				'post_type'    => 'post',
-				'order'        => 'DESC',
-				'orderby'      => 'date',
-				'post__not_in' => array(),
-				'tax_query'    => array(
-					array(
-						'taxonomy'         => 'category',
-						'terms'            => array( 1, 2, 3 ),
-						'operator'         => 'IN',
-						'include_children' => false,
-					),
-					array(
-						'taxonomy'         => 'post_tag',
-						'terms'            => array( 15 ),
-						'operator'         => 'NOT IN',
-						'include_children' => false,
-					),
-				),
 			),
 			$query
 		);

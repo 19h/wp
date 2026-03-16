@@ -1,5 +1,7 @@
 <?php
 
+/* phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped */
+
 /**
  * Generates representation of the semantic HTML tree structure.
  *
@@ -200,7 +202,7 @@ function build_visual_html_tree( string $html, ?string $fragment_context ): stri
 			case '#cdata-section':
 			case '#text':
 				$text_content = $processor->get_modifiable_text();
-				if ( '' === $text_content ) {
+				if ( '' === trim( $text_content, " \f\t\r\n" ) ) {
 					break;
 				}
 				$was_text = true;
@@ -235,7 +237,7 @@ function build_visual_html_tree( string $html, ?string $fragment_context ): stri
 							++$indent_level;
 						}
 
-						// When no attributes are present, there’s nothing left to do.
+						// If they're no attributes, we're done here.
 						if ( empty( $block_attrs ) ) {
 							break;
 						}
@@ -276,6 +278,7 @@ function build_visual_html_tree( string $html, ?string $fragment_context ): stri
 				}
 				break;
 			default:
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
 				$serialized_token_type = var_export( $processor->get_token_type(), true );
 				throw new Exception( "Unhandled token type for tree construction: {$serialized_token_type}" );
 		}

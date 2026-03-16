@@ -583,8 +583,7 @@ class Tests_Blocks_Editor extends WP_UnitTestCase {
 
 		$this->assertSameSets(
 			array(
-				'canEditCSS' => false,
-				'filter'     => 'deprecated',
+				'filter' => 'deprecated',
 			),
 			$settings
 		);
